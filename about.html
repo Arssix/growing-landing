@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing landing</title>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Growing landing</div>
+        <nav class="nav" id="nav-menu">
+            <a class="menu-item" href="index.html">Главная</a>
+            <a class="menu-item" href="#">Проекты</a>
+            <a class="menu-item active" href="about.html"> обо мне</a>
+            <a class="menu-item" href="#">Контакты</a>
+            <button class="btn-connect">Связаться</button>
+        </nav>
+    </header>
+    <main class="about">
+    
+        <div class="profile-sidebar">
+            <div class="image">
+                <img src="tatsu.jpg" alt="me">
+                <h3>Арсен</h3>
+                <p class="occupation">Веб-разработчик</p>
+                <p class="bio">Создаю современные веб-проекты и учусь новому каждый день.</p>
+            </div>
+            
+            <div class="quote-block">
+                <p class="quote-text">«Я создаю веб-сайты, изучаю новые технологии и стремлюсь стать профессиональным разработчиком.»</p>
+            </div>
+        </div>
+        <div class="content-area">
+            <div class="me">
+                <p class="breadcrumbs">Главная / Обо мне</p>
+                <h3>Обо мне</h3>
+                <p class="about-text">Привет! Я начинающий веб-разработчик. Здесь вы можете больше узнать обо мне, моих проектах и навыках.</p>
+            </div>
+            <div class="info-grid">
+                
+                <div class="card card-blue">
+                    <h4 class="card-title"><span class="icon">📊</span> Статус разработчика</h4>
+                    <div class="info-row">
+                        <span class="info-label">Количество проектов:</span>
+                        <span class="info-value" id="t1-projects">5</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Опыт (месяцев):</span>
+                        <span class="info-value" id="t1-experience">2</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ваш возраст:</span>
+                        <span class="info-value" id="t1-age">17</span>
+                    </div>
+                    
+                    <div class="badge-result blue-badge">
+                        <p class="badge-label">Ваш уровень:</p>
+                        <p class="badge-main-value" id="res-rank">Начинающий разработчик</p>
+                    </div>
+                    <div class="badge-sub green-sub" id="res-junior">Можно получить Junior (возраст >= 18, опыт >= 6 мес., проекты >= 3)</div>
+                </div>
+                <div class="card card-green">
+                    <h4 class="card-title"><span class="icon">👤</span> Доступ и стоимость</h4>
+                    <div class="info-row">
+                        <span class="info-label">Ваш статус:</span>
+                        <span class="info-value" id="t2-role">Студент</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Вы зарегистрированы:</span>
+                        <span class="info-value" id="t2-reg">Да</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ваш возраст:</span>
+                        <span class="info-value" id="t2-age">17</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Базовая стоимость (сом):</span>
+                        <span class="info-value" id="t2-base-price">10000</span>
+                    </div>
+                    
+                    <div class="badge-result green-badge" id="res-access-box">
+                        <p class="badge-main-value" id="res-access">Доступ к проектам разрешен</p>
+                        <p class="badge-sub-text">Санкционированный пользователь</p>
+                    </div>
+                    <div class="price-discount-box">
+                        <div class="discount-row">Скидка: <span class="discount-val" id="res-discount-pct">30%</span></div>
+                        <div class="discount-sum-row">Сумма скидки: <span id="res-discount-sum">3 000 сом</span></div>
+                        <div class="total-row">Итоговая стоимость: <span class="total-price" id="res-final-price">7 000 сом</span></div>
+                    </div>
+                </div>
+                <div class="card card-purple">
+                    <h4 class="card-title"><span class="icon">📁</span> Категория проекта</h4>
+                    <div class="select-box">
+                        <label for="project-select">Выберите категорию:</label>
+                          <select id="project-select">
+                            <option value="web" selected>Веб-сайт</option>
+                            <option value="mobile">Мобильное приложение</option>
+                            <option value="game">Игра</option>
+                            <option value="design">UX/UI дизайн</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="badge-result purple-badge">
+                        <p class="badge-main-value" id="res-cat-title">...</p>
+                        <p class="badge-desc" id="res-cat-desc">...</p>
+                        <p class="badge-example">Пример: <span id="res-cat-example">...</span></p>
+                    </div>
+                </div>
+
+                <div class="card card-pink">
+                    <h4 class="card-title"><span class="icon">⭐</span> Итоговая карточка разработчика</h4>
+                    <div class="summary-list">
+                        <div class="summary-item"><strong>Имя:</strong> <span id="final-name">Имя</span></div>
+                        <div class="summary-item"><strong>Возраст:</strong> <span id="final-age">возраст</span></div>
+                        <div class="summary-item"><strong>Количество проектов:</strong> <span id="final-projects">5</span></div>
+                        <div class="summary-item"><strong>Опыт:</strong> <span id="final-exp">опыт</span></div>
+                        <div class="summary-item"><strong>Уровень:</strong> <span id="final-rank">загрузка...</span></div>
+                        <div class="summary-item"><strong>Статус Junior:</strong> <span id="final-junior">Можно получить</span></div>
+                        <div class="summary-item"><strong>Категория проекта:</strong> <span id="final-cat-name">Веб-сайт</span></div>
+                        <div class="summary-item"><strong>Описание:</strong> <span id="final-cat-desc">Создание сайтов и веб-приложений</span></div>
+                        <div class="summary-item"><strong>Пример проекта:</strong> <span id="final-example">Интернет-магазин</span></div>
+                        <div class="summary-item"><strong>Доступ к проектам:</strong> <span id="final-access">Разрешён</span></div>
+                        <div class="summary-item"><strong>Базовая стоимость:</strong> <span id="final-base-price">10 000 сом</span></div>
+                        <div class="summary-item"><strong>Скидка:</strong> <span id="final-discount">30% (3 000 сом)</span></div>
+                        <div class="summary-item"><strong>Итоговая стоимость:</strong> <span id="final-total" class="text-green-bold">7 000 сом</span></div>
+                        <div class="summary-item"><strong>Статус проекта:</strong> <span id="final-status" class="text-blue-bold">Завершён</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div> 
+
+    </main>
+
+    <script src="about.js"></script>
+</body>
+</html>
