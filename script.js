@@ -969,9 +969,8 @@ if (clearSearchBtn && projectSearchInput) {
 // Первоначальная отрисовка портфолио с учётом поиска
 updateProjects();
 
-// ==========================================
+
 // ФОРМА ОБРАТНОЙ СВЯЗИ И ВАЛИДАЦИЯ (Задания 06–14)
-// ==========================================
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#name");
 const emailInput = document.querySelector("#email");
