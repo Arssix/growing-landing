@@ -430,7 +430,7 @@ if (themeToggleButton) {
 
 
 
-//Задание 06. Исследуем FAQ. Находим все вопросы и Цель: Найти все три вопроса. Используйте querySelectorAll(".faq-question"). Проверьте .length и пройдите по NodeList циклом for...of. Сохраните реальные вопросы Growing Landing. Чек-лист:  ☐ Найдено 3 вопроса   ☐ Цикл работает
+//Задание 06. Исследуем FAQ. Находим все вопросы и Цель: Найти все три вопроса.
 console.log("-6 задание-");
 
 const faqQuestions = document.querySelectorAll(".faq-question");
