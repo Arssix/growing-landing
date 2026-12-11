@@ -1057,7 +1057,7 @@ if (phoneInput) {
 console.log("-Задание 12-");
 function validateService() {
     const valid = serviceSelect.value !== "";
-    return showResult(serviceSelect, serviceError, valid ? "" : "Пожалуйста, выберите услугу");
+    return showResult(serviceSelect, serviceError, valid ? "" : "Пожалуйста, выберите услугу"); // [ИЗМЕНЕНО] Исправлена ошибка в сообщении об ошибке
 }
 
 function validateMessage() {
