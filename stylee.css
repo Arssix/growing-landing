@@ -1675,3 +1675,86 @@ body.dark-theme .service-order-btn:hover {
     border-color: var(--accent);
     color: #fff;
 }
+/* ==========================================
+   ЛАБОРАТОРНАЯ РАБОТА №14 — ИЗБРАННОЕ И СТАТУСЫ ФОРМЫ
+   ========================================== */
+.project-card {
+    position: relative;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--accent);
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.favorite-btn[aria-pressed="true"] {
+    background: #fff0f3;
+    border-color: #ff4d6d;
+    color: #e11d48;
+}
+
+body.dark-theme .favorite-btn {
+    background: rgba(34, 33, 54, 0.9);
+    border-color: var(--border);
+}
+
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.form-status[hidden],
+.spinner[hidden] {
+    display: none !important;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.form-status.loading {
+    background: #eef2ff;
+    color: #6d28d9;
+}
+
+.form-status.success {
+    background: #1d4d3e;
+    border: 1px solid #51cba2;
+    color: #b8f7e0;
+}
+
+.form-status.error {
+    background: #472129;
+    border: 1px solid #ff6b6b;
+    color: #ffb3b3;
+}

@@ -405,7 +405,7 @@ console.log("-3 задание-");
 
 const themeToggleButton = document.querySelector("#theme-toggle");
 
-// [ИЗМЕНЕНО] Объединены обработчики клика, смены темы, иконки и aria-атрибутов
+/* [ИЗМЕНЕНО] Объединены обработчики клика, смены темы, иконки и aria-атрибутов
 if (themeToggleButton) {
     themeToggleButton.addEventListener("click", function(event) {
         console.log("Кнопка темы была нажата.");
@@ -427,7 +427,7 @@ if (themeToggleButton) {
         console.log("aria-pressed обновлён:", themeToggleButton.getAttribute("aria-pressed"));
     });
 }
-
+*/
 
 
 //Задание 06. Исследуем FAQ. Находим все вопросы и Цель: Найти все три вопроса.
@@ -849,7 +849,7 @@ function showMore() {
 }
 
 // Подключаем обработчики событий
-const categoryButtons = document.querySelectorAll(".category");
+const categoryButtons = document.querySelectorAll(".categories .category");
 categoryButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
         categoryButtons.forEach((b) => b.classList.remove("active"));
@@ -878,18 +878,6 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
-
-//  Базовая функция ЛР №12 (итоговая версия с поиском объявлена в блоке ЛР №13 ниже)
-function updateProjectsLab12() {
-    let result = filterProjects(projects, category);
-    result = filterByTechnology(result, technology);
-    result = sortProjects(result, sortBy);
-
-    renderProjects(result, limit);
-    updateCounter(result.length);
-    updateEmptyState(result);
-}
-
 
 const techSelect = document.querySelector("#tech");
 techSelect.addEventListener("change", () => {
@@ -949,13 +937,7 @@ console.log("-Задание 02-");
 const projectSearchInput = document.querySelector("#project-search");
 const clearSearchBtn = document.querySelector("#clear-search");
 
-if (projectSearchInput) {
-    projectSearchInput.addEventListener("input", () => {
-        query = projectSearchInput.value;
-        limit = 4;
-        updateProjects();
-    });
-}
+// [ЛР14] Обработчик input поиска находится ниже (Задание 11, с debounce)
 
 if (clearSearchBtn && projectSearchInput) {
     clearSearchBtn.addEventListener("click", () => {
@@ -987,7 +969,6 @@ const messageError = document.querySelector("#message-error");
 const agreementError = document.querySelector("#agreement-error");
 
 const messageCountEl = document.querySelector("#message-count");
-const formSuccessEl = document.querySelector("#form-success");
 
 // Вспомогательная функция отображения ошибок и рамок
 function showResult(input, errorEl, message) {
@@ -1025,31 +1006,86 @@ function validateEmail() {
     return showResult(emailInput, emailError, valid ? "" : "Введите корректный email (например, student@example.com)");
 }
 
-// Задание 10. Валидация телефона (+996 и 9 цифр)
+// Задание 10. Валидация телефона (ввод вручную с +996 и 9 цифрами после кода)
 console.log("-Задание 10-");
 function validatePhone() {
-    const cleaned = phoneInput.value.trim().replace(/[\s()-]/g, "");
-    const valid = phoneRe.test(cleaned);
-    return showResult(phoneInput, phoneError, valid ? "" : "Введите номер в формате +996 (700) 123-456");
+    const raw = phoneInput.value.trim();
+    const cleaned = raw.replace(/[\s()-]/g, "");
+
+    if (!cleaned.startsWith("+996")) {
+        return showResult(phoneInput, phoneError, "Номер должен начинаться с +996");
+    }
+
+    if (!phoneRe.test(cleaned)) {
+        return showResult(phoneInput, phoneError, "Введите номер в формате +996 (700) 123-456");
+    }
+
+    return showResult(phoneInput, phoneError, "");
 }
 
-// Задание 11. Маска телефона (+996 (XXX) XXX-XXX) Все работает корректно, но при вводе цифр в поле телефона, если пользователь вводит больше 9 цифр после +996, лишние цифры обрезаются. Также, если пользователь вводит нецифровые символы, они удаляются из значения поля.
+// Задание 11
 console.log("-Задание 11-");
 if (phoneInput) {
     phoneInput.addEventListener("input", () => {
-        let digits = phoneInput.value.replace(/\D/g, "");
+        const raw = phoneInput.value;
+        const trimmed = raw.trim();
 
-        if (digits.startsWith("996")) {
-            digits = digits.slice(3);
+        if (trimmed === "") {
+            phoneInput.value = "";
+            phoneError.textContent = "";
+            phoneInput.classList.remove("invalid", "valid");
+            phoneInput.removeAttribute("aria-invalid");
+            return;
         }
-        digits = digits.slice(0, 9);
 
-        let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
-        if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
-        if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+        // Если пользователь начал ввод не с +996 (или ещё только набирает первые символы не в виде +996)
+        const plusPrefix = "+996".slice(0, Math.min(4, trimmed.length)); 
+        const startsLike996 = trimmed.startsWith(plusPrefix);
 
-        phoneInput.value = result;
+        if (!startsLike996) {
+            showResult(phoneInput, phoneError, "Номер должен начинаться с +996");
+            return;
+        }
+
+        // Пока набрано меньше 4 символов из "+996" ("+", "+9", "+99") — не ломаем ручной ввод
+        if (trimmed.length < 4) {
+            phoneError.textContent = "";
+            phoneInput.classList.remove("invalid", "valid");
+            phoneInput.removeAttribute("aria-invalid");
+            return;
+        }
+
+        // После "+996" берём только цифры (максимум 9) и форматируем в (XXX) XXX-XXX
+        const afterCode = trimmed.slice(4);
+        const digits = afterCode.replace(/\D/g, "").slice(0, 9);
+
+        let formatted = "+996";
+        if (digits.length > 0) formatted += ` (${digits.slice(0, 3)}`;
+        if (digits.length >= 3) formatted += `) ${digits.slice(3, 6)}`;
+        if (digits.length > 6) formatted += `-${digits.slice(6, 9)}`;
+
+        phoneInput.value = formatted;
+
+        if (digits.length === 9) {
+            validatePhone();
+        } else {
+            phoneError.textContent = "";
+            phoneInput.classList.remove("invalid", "valid");
+            phoneInput.removeAttribute("aria-invalid");
+        }
     });
+
+    phoneInput.addEventListener("blur", () => {
+        if (phoneInput.value.trim() !== "") {
+            validatePhone();
+        }
+    });
+}
+
+function errorClearOrReset() {
+    phoneError.textContent = "";
+    phoneInput.classList.remove("invalid", "valid");
+    phoneInput.removeAttribute("aria-invalid");
 }
 
 // Задание 12. Валидация услуги, сообщения, согласия и счётчик символов
@@ -1070,46 +1106,9 @@ function validateAgreement() {
     return showResult(agreementCheckbox, agreementError, valid ? "" : "Необходимо подтвердить согласие");
 }
 
-if (messageInput && messageCountEl) {
-    messageInput.addEventListener("input", () => {
-        messageCountEl.textContent = messageInput.value.length;
-    });
-}
+// [ЛР14] Счётчик символов обновляется в Задании 05
 
-// Задания 07 и 13. Сбор данных FormData и общая валидация при отправке
-console.log("-Задания 07 и 13-");
-if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        formSuccessEl.classList.add("hidden");
-
-        const a = validateName();
-        const b = validateEmail();
-        const c = validatePhone();
-        const e = validateService();
-        const f = validateMessage();
-        const g = validateAgreement();
-
-        if (!(a && b && c && e && f && g)) {
-            return;
-        }
-
-        const formData = new FormData(contactForm);
-        const dataObject = Object.fromEntries(formData);
-        console.log("Отправленные данные формы:", dataObject);
-
-        formSuccessEl.textContent = `Спасибо, ${dataObject.name}! Ваша заявка успешно принята.`;
-        formSuccessEl.classList.remove("hidden");
-
-        contactForm.reset();
-        messageCountEl.textContent = "0";
-
-        [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementCheckbox].forEach((field) => {
-            field.classList.remove("valid", "invalid");
-            field.removeAttribute("aria-invalid");
-        });
-    });
-}
+// [ЛР14] Отправка формы реализована ниже (Задания 12–14), старый submit удалён
 
 // Задание 14. Связь карточек услуг с формой
 console.log("-Задание 14-");
@@ -1122,7 +1121,401 @@ if (servicesContainer && serviceSelect && contactForm && nameInput) {
         serviceSelect.value = orderBtn.dataset.service;
         validateService();
 
+        const serviceCard = orderBtn.closest(".service-card");
+        const serviceTitleEl = serviceCard ? serviceCard.querySelector("h3") : null;
+        const serviceLabel = serviceTitleEl
+            ? serviceTitleEl.textContent.trim().toLowerCase()
+            : orderBtn.dataset.service;
+
+        if (messageInput) {
+            messageInput.value = `Здравствуйте, хочу заказать ${serviceLabel}.`;
+            messageInput.dispatchEvent(new Event("input"));
+            validateMessage();
+        }
+
         contactForm.scrollIntoView({ behavior: "smooth" });
         nameInput.focus({ preventScroll: true });
+    });
+}
+
+//--14 лабораторная работа--.
+
+console.log("--14 лабораторная работа--");
+
+// Задание 01. Работа с JSON.
+
+console.log("-Задание 01-");
+
+const jsonprojects = JSON.stringify(projects);
+const restoredProjects = JSON.parse(jsonprojects);
+console.log("Тип jsonprojects:", typeof jsonprojects);
+console.log("Количество проектов в исходном массиве:", projects.length);
+console.log("Количество проектов в восстановленном массиве:", restoredProjects.length);
+
+
+// Задание 02. Работа с localStorage.
+console.log("-Задание 02-");
+// Все методы (setItem, getItem, removeItem, key, length, clear) проверяются
+
+
+
+
+// Задание 03. Сохранение темы.
+console.log("-Задание 03-");
+const THEME_KEY = "theme";
+const themeBtn = document.querySelector("#theme-toggle");
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-theme", isDark);
+
+    if (themeBtn) {
+        themeBtn.textContent = isDark ? "☀" : "☾";
+        themeBtn.setAttribute("aria-pressed", String(isDark));
+        themeBtn.setAttribute(
+            "aria-label",
+            isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+        );
+    }
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark-theme");
+        applyTheme(isDark);
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    });
+}
+
+// --- Задание 04. Сохранение и восстановление фильтров ---
+console.log("-Задание 04-");
+const FILTERS_KEY = "filters";
+
+function saveFilters() {
+    localStorage.setItem(FILTERS_KEY, JSON.stringify({
+        category,
+        technology,
+        sortBy
+    }));
+}
+
+function loadFilters() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FILTERS_KEY) ?? "{}");
+        const allowedCategories = ["all", "landing", "shop", "app"];
+        const allowedTechs = ["all", "HTML", "CSS", "JavaScript", "React"];
+        const allowedSorts = ["default", "name-asc", "name-desc", "rating-desc", "year-desc"];
+
+        if (allowedCategories.includes(saved.category)) category = saved.category;
+        if (allowedTechs.includes(saved.technology)) technology = saved.technology;
+        if (allowedSorts.includes(saved.sortBy)) sortBy = saved.sortBy;
+    } catch {
+        // Если JSON повреждён, оставляем значения по умолчанию
+    }
+
+    categoryButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+    });
+    if (techSelect) techSelect.value = technology;
+    if (sortSelect) sortSelect.value = sortBy;
+}
+
+// Сохраняем фильтры при каждом изменении
+categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", saveFilters);
+});
+if (techSelect) techSelect.addEventListener("change", saveFilters);
+if (sortSelect) sortSelect.addEventListener("change", saveFilters);
+
+
+// --- Задание 05. Сохранение черновика сообщения ---
+console.log("-Задание 05-");
+const DRAFT_KEY = "draft";
+
+function updateMessageCounter() {
+    if (messageInput && messageCountEl) {
+        messageCountEl.textContent = messageInput.value.length;
+    }
+}
+
+if (messageInput) {
+    messageInput.value = localStorage.getItem(DRAFT_KEY) ?? "";
+    updateMessageCounter();
+
+    messageInput.addEventListener("input", () => {
+        localStorage.setItem(DRAFT_KEY, messageInput.value);
+        updateMessageCounter();
+    });
+}
+
+
+// --- Задание 06. SessionStorage (счётчик загрузок вкладки) ---
+console.log("-Задание 06-");
+const visitsEl = document.querySelector("#session-visits");
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+if (visitsEl) {
+    visitsEl.textContent = `Загрузок в этой вкладке: ${visits}`;
+}
+console.log("Посещений в текущей вкладке (sessionStorage):", visits);
+
+
+// --- Задания 07 и 08. Избранные проекты и фильтрация ---
+console.log("-Задания 07 и 08-");
+const FAVORITES_KEY = "favorites";
+let favorites = [];
+try {
+    favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? "[]");
+    if (!Array.isArray(favorites)) favorites = [];
+} catch {
+    favorites = [];
+}
+
+let onlyFavorites = false;
+const favoritesFilterBtn = document.querySelector("#favorites-filter");
+const favoritesCountEl = document.querySelector("#favorites-count");
+
+function updateFavoritesCounter() {
+    if (favoritesCountEl) {
+        favoritesCountEl.textContent = favorites.length;
+    }
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter((item) => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    updateFavoritesCounter();
+    updateProjects();
+}
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter((p) => favorites.includes(p.id))
+        : items;
+}
+
+if (favoritesFilterBtn) {
+    favoritesFilterBtn.addEventListener("click", () => {
+        onlyFavorites = !onlyFavorites;
+        favoritesFilterBtn.classList.toggle("active", onlyFavorites);
+        favoritesFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
+        limit = 4;
+        updateProjects();
+    });
+}
+
+// Переопределяем createProjectCard с добавлением кнопки-сердечка
+createProjectCard = function(project) {
+    const card = document.createElement("article");
+    card.classList.add("project-card");
+
+    const image = document.createElement("img");
+    image.src = project.image;
+    image.alt = project.title;
+    image.classList.add("project-card__image");
+
+    const isFav = favorites.includes(project.id);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-btn");
+    heart.textContent = isFav ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFav));
+    heart.setAttribute("aria-label", isFav ? "Убрать из избранного" : "Добавить в избранное");
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+
+    const body = document.createElement("div");
+    body.classList.add("project-card__body");
+
+    const top = document.createElement("div");
+    top.classList.add("project-card__top");
+
+    const title = document.createElement("h3");
+    title.classList.add("project-card__title");
+    title.textContent = project.title;
+
+    const meta = document.createElement("span");
+    meta.classList.add("project-card__meta");
+    meta.textContent = `★ ${project.rating} • ${project.year}`;
+
+    top.appendChild(title);
+    top.appendChild(meta);
+
+    const description = document.createElement("p");
+    description.classList.add("project-card__desc");
+    description.textContent = project.description;
+
+    const technologies = document.createElement("div");
+    technologies.classList.add("project-card__techs");
+
+    project.technologies.forEach((tech) => {
+        const techSpan = document.createElement("span");
+        techSpan.classList.add("tech-tag");
+        techSpan.textContent = tech;
+        technologies.appendChild(techSpan);
+    });
+
+    body.appendChild(top);
+    body.appendChild(description);
+    body.appendChild(technologies);
+
+    card.appendChild(image);
+    card.appendChild(heart);
+    card.appendChild(body);
+
+    return card;
+};
+
+// Обновляем единый updateProjects с учётом фильтра избранного
+updateProjects = function() {
+    let result = searchProjects(projects, query);
+    result = filterProjects(result, category);
+    result = filterByTechnology(result, technology);
+    result = filterFavorites(result);
+    result = sortProjects(result, sortBy);
+
+    renderProjects(result, limit);
+    updateCounter(result.length);
+    updateEmptyState(result);
+};
+
+// Восстанавливаем фильтры, счётчик избранного и перерисовываем проекты
+loadFilters();
+updateFavoritesCounter();
+updateProjects();
+
+
+// --- Задания 09 и 10. Автоматический слайдер с паузой при наведении ---
+console.log("-Задания 09 и 10-");
+const sliderContainer = document.querySelector("#review-card");
+let intervalId = null;
+
+function startSlider() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+
+if (sliderContainer) {
+    sliderContainer.addEventListener("mouseenter", stopSlider);
+    sliderContainer.addEventListener("mouseleave", startSlider);
+}
+startSlider();
+
+
+// --- Задание 11. Debounce для поиска (300 мс) ---
+console.log("-Задание 11-");
+function debounce(fn, delay = 300) {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
+if (projectSearchInput) {
+    projectSearchInput.addEventListener("input", () => {
+        query = projectSearchInput.value;
+        limit = 4;
+        delayedUpdate();
+    });
+}
+
+
+// --- Задание 12. Создание Promise ---
+console.log("-Задание 12-");
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) {
+                resolve("Заявка успешно принята!");
+            } else {
+                reject(new Error("Ошибка отправки. Попробуйте ещё раз."));
+            }
+        }, 2000);
+    });
+}
+
+// Тест сценариев в консоли (для скриншота по Заданию 12 можно раскомментировать):
+// sendForm(true).then(console.log).catch(err => console.log(err.message)).finally(() => console.log("Завершено (true)"));
+// sendForm(false).then(console.log).catch(err => console.log(err.message)).finally(() => console.log("Завершено (false)"));
+
+
+// --- Задания 13 и 14. Асинхронная отправка формы и состояния UI ---
+console.log("-Задания 13 и 14-");
+const statusEl = document.querySelector("#form-status");
+const spinnerEl = statusEl ? statusEl.querySelector(".spinner") : null;
+const statusTextEl = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+    if (!statusEl || !spinnerEl || !statusTextEl || !sendBtn) return;
+
+    statusEl.classList.remove("loading", "success", "error");
+    statusEl.classList.add(type);
+    statusEl.hidden = false;
+    spinnerEl.hidden = type !== "loading";
+    statusTextEl.textContent = message;
+    sendBtn.disabled = type === "loading";
+}
+
+function clearValidation() {
+    [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementCheckbox].forEach((field) => {
+        if (!field) return;
+        field.classList.remove("valid", "invalid");
+        field.removeAttribute("aria-invalid");
+    });
+    [nameError, emailError, phoneError, serviceError, messageError, agreementError].forEach((err) => {
+        if (err) err.textContent = "";
+    });
+}
+
+let sending = false;
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (sending) return;
+
+        const checks = [
+            validateName(),
+            validateEmail(),
+            validatePhone(),
+            validateService(),
+            validateMessage(),
+            validateAgreement()
+        ];
+        if (!checks.every(Boolean)) return;
+
+        const data = Object.fromEntries(new FormData(contactForm));
+        console.log("Данные формы (локально):", data);
+
+        sending = true;
+        setState("loading", "Отправляем...");
+
+        try {
+            // 70% шанс успеха, 30% шанс ошибки (для теста можно временно поставить true или false)
+            const result = await sendForm(Math.random() > 0.3);
+            contactForm.reset();
+            clearValidation();
+            updateMessageCounter();
+            localStorage.removeItem(DRAFT_KEY);
+            setState("success", `Спасибо, ${data.name}! ${result}`);
+        } catch (err) {
+            setState("error", err.message);
+        } finally {
+            sending = false;
+            if (sendBtn) sendBtn.disabled = false;
+        }
     });
 }

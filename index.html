@@ -11,6 +11,9 @@
 <body>
 <header class="header" id="top">
     <div class="container header-inner">
+        <button class="category" type="button" id="favorites-filter" aria-pressed="false">
+    Избранное ♥ (<span id="favorites-count">0</span>)
+</button>
         <a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
         <input class="nav-toggle" type="checkbox" id="nav-toggle">
         <label class="burger" for="nav-toggle"
@@ -291,7 +294,7 @@
                     <small class="field-error" id="phone-error" aria-live="polite"></small>
                 </div>
 
-                <div class="form-group"> //услуги,где есть select, где можно выбрать услугу, которую хочет клиент
+                <div class="form-group">
                     <label for="service">Услуга *</label>
                     <select id="service" name="service" required>
                         <option value="">Выберите услугу...</option>
@@ -320,15 +323,17 @@
                     <small class="field-error" id="agreement-error" aria-live="polite"></small>
                 </div>
 
-                <button class="button button-primary" type="submit">Отправить заявку</button>
-                <p class="form-success hidden" id="form-success" aria-live="polite"></p>
+                <div id="form-status" class="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
+                <button id="send-btn" class="button button-primary" type="submit">Отправить заявку</button>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing <small id="session-visits"></small></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>
