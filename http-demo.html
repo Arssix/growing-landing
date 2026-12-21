@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP-методы — Задание 08</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+        button { padding: .6rem 1.2rem; cursor: pointer; }
+        pre { background: #1e1e2e; color: #d6f5e3; padding: 1rem; border-radius: 8px; min-height: 8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+        a { color: #5b3ad7; }
+    </style>
+</head>
+<body>
+<h1>Задание 08. HTTP-методы JSONPlaceholder</h1>
+<p>Учебная страница: GET, POST, PUT, PATCH и DELETE. Запросы отправляются только по кнопке,
+    при загрузке основного сайта они не вызываются. Статусы можно сверить во вкладке
+    DevTools → Network → Fetch/XHR. <a href="index.html">← На сайт</a></p>
+
+<button id="run" type="button">Запустить демо</button>
+<pre id="out">Нажмите «Запустить демо».</pre>
+
+<script type="module">
+    import { demo } from "./js/http-demo.js";
+
+    const out = document.querySelector("#out");
+    const run = document.querySelector("#run");
+
+    run.addEventListener("click", async () => {
+        run.disabled = true;
+        out.textContent = "";
+
+        const log = (title, data) => {
+            console.log(title, data);
+            out.textContent += title + "\n" + JSON.stringify(data, null, 2) + "\n\n";
+        };
+
+        try {
+            await demo(log);
+            out.textContent += "Готово. POST → 201, остальные → 200. Данные на сервере не изменяются (имитация).";
+        } catch (err) {
+            console.error(err);
+            out.textContent += "Ошибка: " + err.message;
+        } finally {
+            run.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

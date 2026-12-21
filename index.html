@@ -6,7 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="stylee.css">
-    <script src="script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -19,7 +19,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Блог</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle" title="Переключить тему"
                 aria-label="Переключить тему">☾
@@ -99,7 +99,9 @@
             <div class="section-heading">
                 <div><p class="section-label">02 / Чем занимаюсь</p>
                     <h2>Что я могу <em>создать.</em></h2></div>
-                <p class="section-intro">Карточки услуг формируются из данных в JavaScript.</p></div>
+                <p class="section-intro">Карточки услуг загружаются из файла services.json.</p></div>
+            <p class="content-status" id="services-status" role="status" hidden></p>
+            <button class="button button-outline retry-btn" id="services-retry" type="button" hidden>Повторить</button>
             <div class="cards" id="services-list"></div>
         </div>
     </section>
@@ -156,6 +158,9 @@
             </div>
         </div>
 
+        <p class="content-status" id="projects-status" role="status" hidden></p>
+        <button class="button button-outline retry-btn" id="projects-retry" type="button" hidden>Повторить</button>
+
         <p class="projects-count" id="count">Найдено: 0 из 12 (показано 0)</p>
 
         <div id="projects-list" class="projects-grid"></div>
@@ -165,7 +170,7 @@
             <p>Попробуйте изменить запрос, категорию или технологию.</p>
         </div>
 
-        <div class="show-more-wrap">
+        <div class="show-more-wrap" id="projects-more-wrap">
             <button id="show-more" class="button button-primary" type="button">Показать ещё</button>
         </div>
     </section>
@@ -235,6 +240,8 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Интерактивный слайдер отзывов на чистом JavaScript.</p></div>
+            <p class="content-status" id="reviews-status" role="status" hidden></p>
+            <button class="button button-outline retry-btn" id="reviews-retry" type="button" hidden>Повторить</button>
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -245,7 +252,7 @@
                             id="review-role">Учебный отзыв (вымышленный)</span></div>
                 </div>
             </div>
-            <div class="review-controls"><span id="review-counter">01 / 03</span>
+            <div class="review-controls" id="review-controls"><span id="review-counter">01 / 03</span>
                 <div>
                     <button type="button" id="prev-review" aria-label="Предыдущий отзыв" disabled>←</button>
                     <button type="button" id="next-review" aria-label="Следующий отзыв" disabled>→</button>
@@ -254,9 +261,40 @@
         </div>
     </section>
 
+    <section class="section container" id="blog">
+        <div class="section-heading">
+            <div><p class="section-label">07 / Блог</p>
+                <h2>Статьи и <em>заметки.</em></h2></div>
+            <p class="section-intro">Публикации, авторы и комментарии загружаются из REST API JSONPlaceholder через Fetch.</p>
+        </div>
+
+        <div class="blog-controls">
+            <label class="select-field" for="blog-search">
+                <span>Поиск по заголовку</span>
+                <input id="blog-search" type="search" placeholder="Введите слово из заголовка...">
+            </label>
+            <label class="select-field" for="blog-author">
+                <span>Автор</span>
+                <select id="blog-author" aria-label="Автор">
+                    <option value="all">Все авторы</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="projects-count" id="blog-count" hidden></p>
+        <p class="content-status" id="blog-status" role="status" hidden></p>
+        <button class="button button-outline retry-btn" id="blog-retry" type="button" hidden>Повторить</button>
+
+        <div class="blog-grid" id="blog-list"></div>
+
+        <div class="show-more-wrap" id="blog-more-wrap" hidden>
+            <button id="blog-more" class="button button-primary" type="button">Показать ещё</button>
+        </div>
+    </section>
+
     <section class="section container greeting-section" id="greeting-section">
         <div class="greeting-card">
-            <div><p class="section-label">07 / Приветствие</p>
+            <div><p class="section-label">08 / Приветствие</p>
                 <h2>Давайте <em>знакомиться.</em></h2>
                 <p id="greeting-message" aria-live="polite">Привет, будущий разработчик! 👋</p></div>
             <div class="greeting-input"><label for="visitor-name">Как вас зовут?</label>
@@ -270,7 +308,7 @@
 
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
-            <div><p class="section-label">08 / Контакты</p>
+            <div><p class="section-label">09 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
                 <p>Заполните форму обратной связи: проверяются имя, email, телефон (+996), выбор услуги, длина
                     сообщения и согласие с обработкой данных.</p><a href="mailto:hello@example.com" class="contact-email">hello@example.com
