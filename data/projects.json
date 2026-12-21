@@ -1,0 +1,169 @@
+[
+  {
+    "id": 1,
+    "title": "Growing Landing",
+    "description": "Адаптивный учебный лендинг с интерактивными компонентами на чистом JS.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "photo/Grow.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Travel Bishkek",
+    "description": "Промо-страница туристических маршрутов по горам Кыргызстана.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 4,
+    "year": 2024,
+    "image": "photo/travelbish.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Coffee House",
+    "description": "Лендинг кофейни с интерактивным меню и бронированием столика.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "photo/coffee.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Fitness Club Pro",
+    "description": "Посадочная страница фитнес-студии с расписанием тренировок.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 3,
+    "year": 2023,
+    "image": "photo/fitness.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Smart Shop",
+    "description": "Интернет-магазин электроники с фильтрацией товаров и корзиной.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "photo/smartshop.jpg"
+  },
+  {
+    "id": 6,
+    "title": "BookStore Online",
+    "description": "Онлайн-каталог книг с подборками по жанрам и рейтингом читателей.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2024,
+    "image": "photo/Bookstore.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Sneaker Market",
+    "description": "Магазин спортивной обуви с выбором размеров и быстрым заказом.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "photo/Sneaker.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Organic Food",
+    "description": "Витрина фермерских продуктов с расчётом стоимости доставки.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2023,
+    "image": "photo/Organic.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Task Manager",
+    "description": "Веб-приложение для планирования задач и отслеживания дедлайнов.",
+    "category": "app",
+    "technologies": [
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "photo/task.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Analytics Dashboard",
+    "description": "Панель аналитики продаж с динамическими графиками и отчётами.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "photo/dashboard.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Weather Tracker",
+    "description": "Приложение прогноза погоды с сохранением избранных городов.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2024,
+    "image": "photo/tracker.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Budget Planner",
+    "description": "Калькулятор личных финансов и учёта ежедневных расходов.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 3,
+    "year": 2023,
+    "image": "photo/planner.jpg"
+  }
+]
